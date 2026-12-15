@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-931-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic931",
+  "ontologySha256": "689ff48a75ea09215c8e366999adddc430d13f80f263c39490bb2722999d3604",
+  "ontologyMetadataSha256": "fc005ca109d62a42c172adcaec7c0992fa3e5747af76416527012c614d11b3c4",
+  "sdkTreeSha256": "da1a1c566299ae0ba87589d2308875d46545e36a300cd6aa540ed8b3c3a1f8db",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0f84b11cabcfb80037b11056488ce27ab3c60bfc3914d34f19ed6a9386d5a9b0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ce44d54675af42cc1242747170917ae05f7bdceb3d3071916ef06bd1bbdeb775"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1613b12df1c4d336d354808657c522ba72bb46e6e1312f20d9d937e29107b418"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceCoordinationPhase.ts",
+      "sha256": "7da3b66872bd8c79a18b2515cae3dde2c34438ad768f13a0c2698e30f9521be2"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmEventLogistics.ts",
+      "sha256": "0bba49d49eb225b118cd9b93e39652fb06b772d17700ee0499f88913faa62eb4"
+    },
+    {
+      "path": "sdk/ontology/actions/createFacilityBooking.ts",
+      "sha256": "0647a1035992ffee0e5a415c7c06f4580042cae9348592e91c7d93a5aeadf4c5"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "7c7e7077294e191bc9f76eb4b3ec74a80201346ddb12b0817ed262e431cd51d8"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSupplyOrder.ts",
+      "sha256": "a86fb9501f574d8f334ca358735ae402915ca06200119d5f9093bbe976973357"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2187c20217179b5653759835d9f8b0dfd843b6a94a5d1a8cabae07572612c03c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "737dc1a042ace94b1066e937d2fa37629b88134550960e7563e2db0b4bb1138e"
+    },
+    {
+      "path": "sdk/ontology/objects/CoordinationPhase.ts",
+      "sha256": "ac6b47e99cede7fdf821fcbf5dfe2d12917af442cfb257c1eb9e72454b7f5d2e"
+    },
+    {
+      "path": "sdk/ontology/objects/EventLogistics.ts",
+      "sha256": "034a55993cbb75835c1db6d679ea063ca30f9edada052f38c2da24726c791b73"
+    },
+    {
+      "path": "sdk/ontology/objects/FacilityBooking.ts",
+      "sha256": "9ca235fc2d48eeff474fe2d97d8a13465f443f3431048b3582448f65a499a6ad"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "600d7e26d6fec9b259162817aedede98a942ba3c9d6a40d037ae2e80461eed95"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "02cb49bb8df73824917b98d17af0bd6957092f88b372f9e08887a0c2384068ba"
+    },
+    {
+      "path": "sdk/ontology/objects/TeamRoster.ts",
+      "sha256": "fdbe0cc00be2226082ea5bc44d339a7f4f57b7efc7c7cdea6ca747b36af89605"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
