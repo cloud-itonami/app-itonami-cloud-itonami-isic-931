@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-931
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sportsfacilityleaguecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-931")
+  (:iri-base "https://itonami.cloud/ns/sports-facility-league-coordination#")
+
+  (class :sports-facility-league-coordination/FacilityBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-league-coordination/DomainGovernedArtifact])
+    (:primary-key :sports-facility-league-coordination/bookingId)
+    (:required [:sports-facility-league-coordination/bookingId :sports-facility-league-coordination/facilityName :sports-facility-league-coordination/scheduledStart :sports-facility-league-coordination/scheduledEnd :sports-facility-league-coordination/bookingStatus :sports-facility-league-coordination/isRecurring :sports-facility-league-coordination/logisticsId :sports-facility-league-coordination/orderId :sports-facility-league-coordination/concernId])
+    (:invariant "Must reject any action targeting coaching decisions, athlete selection, competitive scheduling, disciplinary action, ticket pricing, or safe")
+    (:meaning "Hard permanent governance gate that blocks out-of-scope operations"))
+
+  (class :sports-facility-league-coordination/TeamRoster
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-league-coordination/DomainGovernedArtifact])
+    (:primary-key :sports-facility-league-coordination/rosterId)
+    (:required [:sports-facility-league-coordination/rosterId :sports-facility-league-coordination/teamName :sports-facility-league-coordination/memberCount :sports-facility-league-coordination/lastUpdated :sports-facility-league-coordination/isActive])
+    (:invariant "Advisor output must be PROPOSAL-only and never contain authoritative decisions on competitive or disciplinary matters.")
+    (:meaning "Advisory layer that proposes administrative actions within ISIC 931 scope"))
+
+  (class :sports-facility-league-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-league-coordination/DomainGovernedArtifact])
+    (:primary-key :sports-facility-league-coordination/orderId)
+    (:required [:sports-facility-league-coordination/orderId :sports-facility-league-coordination/itemCategory :sports-facility-league-coordination/quantity :sports-facility-league-coordination/estimatedCost :sports-facility-league-coordination/orderDate :sports-facility-league-coordination/isFulfilled])
+    (:invariant "Phase transitions must follow strict ordering (0→1→2→3) and require explicit commit decision before advancing.")
+    (:meaning "State machine governing 0-to-3 rollout progression of coordination workflows"))
+
+  (class :sports-facility-league-coordination/EventLogistics
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-league-coordination/DomainGovernedArtifact])
+    (:primary-key :sports-facility-league-coordination/logisticsId)
+    (:required [:sports-facility-league-coordination/logisticsId :sports-facility-league-coordination/eventName :sports-facility-league-coordination/venueId :sports-facility-league-coordination/expectedAttendance :sports-facility-league-coordination/eventDate :sports-facility-league-coordination/isConfirmed :sports-facility-league-coordination/rosterId :sports-facility-league-coordination/phaseId])
+    (:invariant "Any operation referencing competitive outcomes, tactical instruction, or eligibility enforcement must be excluded and escalated.")
+    (:meaning "Boundary enforcement ensuring operations stay within non-competitive administrative coordination"))
+
+  (class :sports-facility-league-coordination/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-league-coordination/DomainGovernedArtifact])
+    (:primary-key :sports-facility-league-coordination/concernId)
+    (:required [:sports-facility-league-coordination/concernId :sports-facility-league-coordination/concernType :sports-facility-league-coordination/severityLevel :sports-facility-league-coordination/reportedAt :sports-facility-league-coordination/isEscalated :sports-facility-league-coordination/reporterName])
+    (:invariant "Every action type execution must produce an append-only audit entry with timestamp, actor identity, and action parameters.")
+    (:meaning "Immutable record of all administrative coordination actions for transparency"))
+
+  (class :sports-facility-league-coordination/CoordinationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:sports-facility-league-coordination/DomainGovernedArtifact])
+    (:primary-key :sports-facility-league-coordination/phaseId)
+    (:required [:sports-facility-league-coordination/phaseId :sports-facility-league-coordination/phaseNumber :sports-facility-league-coordination/phaseStatus :sports-facility-league-coordination/enteredAt :sports-facility-league-coordination/isCommitReached])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Rollout phase tracking record (0-3) governing the maturity and deployment state of administrative coordination workflows."))
+
+  (relation :sports-facility-league-coordination/facilityBookingForEvent
+    (:from :sports-facility-league-coordination/EventLogistics)
+    (:to :sports-facility-league-coordination/FacilityBooking)
+    (:foreign-key :sports-facility-league-coordination/logisticsId))
+
+  (relation :sports-facility-league-coordination/rosterAssignedToEvent
+    (:from :sports-facility-league-coordination/TeamRoster)
+    (:to :sports-facility-league-coordination/EventLogistics)
+    (:foreign-key :sports-facility-league-coordination/rosterId))
+
+  (relation :sports-facility-league-coordination/supplyOrderForFacility
+    (:from :sports-facility-league-coordination/SupplyOrder)
+    (:to :sports-facility-league-coordination/FacilityBooking)
+    (:foreign-key :sports-facility-league-coordination/orderId))
+
+  (relation :sports-facility-league-coordination/safetyConcernAtFacility
+    (:from :sports-facility-league-coordination/SafetyConcern)
+    (:to :sports-facility-league-coordination/FacilityBooking)
+    (:foreign-key :sports-facility-league-coordination/concernId))
+
+  (relation :sports-facility-league-coordination/phaseGovernsCoordination
+    (:from :sports-facility-league-coordination/CoordinationPhase)
+    (:to :sports-facility-league-coordination/EventLogistics)
+    (:foreign-key :sports-facility-league-coordination/phaseId))
+
+  (action :sports-facility-league-coordination/create-facility-booking
+    (:target :sports-facility-league-coordination/FacilityBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new facility booking record with scheduling parameters and validates against existing conflicts."))
+
+  (action :sports-facility-league-coordination/flag-safety-concern
+    (:target :sports-facility-league-coordination/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new facility or player-safety concern and triggers escalation workflow if severity exceeds threshold."))
+
+  (action :sports-facility-league-coordination/submit-supply-order
+    (:target :sports-facility-league-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a non-competitive consumables supply order for equipment, office supplies, or cleaning materials."))
+
+  (action :sports-facility-league-coordination/advance-coordination-phase
+    (:target :sports-facility-league-coordination/CoordinationPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the coordination phase to the next maturity level after governance checks pass."))
+
+  (action :sports-facility-league-coordination/confirm-event-logistics
+    (:target :sports-facility-league-coordination/EventLogistics)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms all logistical arrangements for an event including venue, roster, and supply readiness."))
+
+)
