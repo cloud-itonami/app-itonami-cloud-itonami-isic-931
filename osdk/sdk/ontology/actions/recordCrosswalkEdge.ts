@@ -8,23 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace createFacilityBooking {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookingId: {
-      displayName: 'BookingId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    bookingStatus: {
-      displayName: 'BookingStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    concernId: {
-      displayName: 'ConcernId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -34,6 +28,12 @@ export namespace createFacilityBooking {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,47 +47,41 @@ export namespace createFacilityBooking {
       nullable: false;
       type: 'string';
     };
-    facilityName: {
-      displayName: 'FacilityName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isRecurring: {
-      displayName: 'IsRecurring';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    logisticsId: {
-      displayName: 'LogisticsId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    orderId: {
-      displayName: 'OrderId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,34 +98,32 @@ export namespace createFacilityBooking {
   };
 
   /**
-   * Creates a new facility booking record with scheduling parameters and validates against existing conflicts.
+   * Record a verified crosswalk edge from ISIC-931.
    */
   export interface Params {
-    readonly bookingId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly bookingStatus?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly concernId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRecurring?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly logisticsId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledEnd: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly scheduledStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +133,70 @@ export namespace createFacilityBooking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new facility booking record with scheduling parameters and validates against existing conflicts.
+     * Record a verified crosswalk edge from ISIC-931.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: createFacilityBooking.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<createFacilityBooking.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new facility booking record with scheduling parameters and validates against existing conflicts.
+ * Record a verified crosswalk edge from ISIC-931.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bookingId
- * @param {ActionParam.PrimitiveType<"string">} [bookingStatus]
- * @param {ActionParam.PrimitiveType<"string">} [concernId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRecurring]
- * @param {ActionParam.PrimitiveType<"string">} [logisticsId]
- * @param {ActionParam.PrimitiveType<"string">} [orderId]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledEnd
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledStart
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface createFacilityBooking extends ActionDefinition<createFacilityBooking.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'createFacilityBooking';
-    description: 'Creates a new facility booking record with scheduling parameters and validates against existing conflicts.';
-    displayName: 'Create Facility Booking';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-931.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      FacilityBooking: {
+      Isic931CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: createFacilityBooking.ParamsDefinition;
-    rid: 'ri.action.create-facility-booking';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'create-facility-booking';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: createFacilityBooking.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'createFacilityBooking';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'create-facility-booking';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const createFacilityBooking: createFacilityBooking = {
-  apiName: 'createFacilityBooking',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'create-facility-booking',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

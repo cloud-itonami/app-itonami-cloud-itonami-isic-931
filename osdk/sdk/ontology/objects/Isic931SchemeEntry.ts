@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EventLogistics } from './EventLogistics.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { SafetyConcern } from './SafetyConcern.js';
+import type { Isic931ConceptNode } from './Isic931ConceptNode.js';
+import type { Isic931Receipt } from './Isic931Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FacilityBooking {
+export namespace Isic931SchemeEntry {
   export type PropertyKeys =
-    | 'bookingId'
-    | 'bookingStatus'
-    | 'concernId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'facilityName'
     | 'governanceStatus'
-    | 'isRecurring'
-    | 'logisticsId'
-    | 'orderId'
-    | 'scheduledEnd'
-    | 'scheduledStart'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly event: $SingleLinkAccessor<EventLogistics>;
-    readonly facility: $SingleLinkAccessor<SupplyOrder>;
-    readonly facilityRef4: $SingleLinkAccessor<SafetyConcern>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic931ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic931Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookingId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly bookingId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BookingStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bookingStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'CodebookDigest'
      */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,45 +82,39 @@ export namespace FacilityBooking {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityName'
-     */
-    readonly facilityName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRecurring'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRecurring: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LogisticsId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly logisticsId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RevisionLabel'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'SchemeCode'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -135,35 +130,35 @@ export namespace FacilityBooking {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FacilityBooking, FacilityBooking.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic931SchemeEntry, Isic931SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FacilityBooking.Props = keyof FacilityBooking.Props,
-  > = $Osdk.Instance<FacilityBooking, OPTIONS, K>;
+    K extends keyof Isic931SchemeEntry.Props = keyof Isic931SchemeEntry.Props,
+  > = $Osdk.Instance<Isic931SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FacilityBooking.Props = keyof FacilityBooking.Props,
+    K extends keyof Isic931SchemeEntry.Props = keyof Isic931SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FacilityBooking extends $ObjectTypeDefinition {
+export interface Isic931SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FacilityBooking';
-  primaryKeyApiName: 'bookingId';
+  apiName: 'Isic931SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FacilityBooking.ObjectSet;
-    props: FacilityBooking.Props;
-    linksType: FacilityBooking.Links;
-    strictProps: FacilityBooking.StrictProps;
-    requiredProps: 'bookingId';
-    apiName: 'FacilityBooking';
-    description: 'A reservation record for a sports facility court, field, or room managed through administrative scheduling.';
-    displayName: 'Facility Booking';
+    objectSet: Isic931SchemeEntry.ObjectSet;
+    props: Isic931SchemeEntry.Props;
+    linksType: Isic931SchemeEntry.Links;
+    strictProps: Isic931SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic931SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-931).';
+    displayName: 'ISIC-931 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,38 +166,39 @@ export interface FacilityBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      event: $ObjectMetadata.Link<EventLogistics, false>;
-      facility: $ObjectMetadata.Link<SupplyOrder, false>;
-      facilityRef4: $ObjectMetadata.Link<SafetyConcern, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic931ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic931Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bookingId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BookingId'
+       *   display name: 'CanonicalParentScheme'
        */
-      bookingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BookingStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      bookingStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'CodebookDigest'
        */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,45 +220,39 @@ export interface FacilityBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityName'
-       */
-      facilityName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRecurring'
+       *   display name: 'OntologyVerificationState'
        */
-      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LogisticsId'
+       *   display name: 'RepositoryAnchorId'
        */
-      logisticsId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RevisionLabel'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'SchemeCode'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'SchemeEntryId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -276,21 +266,21 @@ export interface FacilityBooking extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FacilityBooking';
+    rid: 'ri.Isic931SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'bookingId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FacilityBooking = {
+export const Isic931SchemeEntry = {
   type: 'object',
-  apiName: 'FacilityBooking',
+  apiName: 'Isic931SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bookingId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FacilityBooking',
+    rid: 'ri.Isic931SchemeEntry',
   },
-} satisfies FacilityBooking & { internalDoNotUseMetadata: { rid: string } } as FacilityBooking;
+} satisfies Isic931SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic931SchemeEntry;
