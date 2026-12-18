@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EventLogistics } from './EventLogistics.js';
+import type { Isic931SchemeEntry } from './Isic931SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TeamRoster {
+export namespace Isic931Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastUpdated'
-    | 'memberCount'
-    | 'rosterId'
-    | 'teamName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly events: EventLogistics.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic931SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +70,39 @@ export namespace TeamRoster {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'ReceiptId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RosterId'
+     *   display name: 'RootCid'
      */
-    readonly rosterId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TeamName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly teamName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace TeamRoster {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TeamRoster, TeamRoster.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic931Receipt, Isic931Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TeamRoster.Props = keyof TeamRoster.Props,
-  > = $Osdk.Instance<TeamRoster, OPTIONS, K>;
+    K extends keyof Isic931Receipt.Props = keyof Isic931Receipt.Props,
+  > = $Osdk.Instance<Isic931Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TeamRoster.Props = keyof TeamRoster.Props,
+    K extends keyof Isic931Receipt.Props = keyof Isic931Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TeamRoster extends $ObjectTypeDefinition {
+export interface Isic931Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TeamRoster';
-  primaryKeyApiName: 'rosterId';
+  apiName: 'Isic931Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TeamRoster.ObjectSet;
-    props: TeamRoster.Props;
-    linksType: TeamRoster.Links;
-    strictProps: TeamRoster.StrictProps;
-    requiredProps: 'rosterId';
-    apiName: 'TeamRoster';
-    description: 'Administrative roster logistics record tracking team membership and availability for non-competitive coordination purposes.';
-    displayName: 'Team Roster';
+    objectSet: Isic931Receipt.ObjectSet;
+    props: Isic931Receipt.Props;
+    linksType: Isic931Receipt.Links;
+    strictProps: Isic931Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic931Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-931.';
+    displayName: 'ISIC-931 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface TeamRoster extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      events: $ObjectMetadata.Link<EventLogistics, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic931SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'rosterId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +205,39 @@ export interface TeamRoster extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'ReceiptId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RosterId'
+       *   display name: 'RootCid'
        */
-      rosterId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TeamName'
+       *   display name: 'SchemeEntryId'
        */
-      teamName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface TeamRoster extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TeamRoster';
+    rid: 'ri.Isic931Receipt';
     status: 'ACTIVE';
-    titleProperty: 'rosterId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TeamRoster = {
+export const Isic931Receipt = {
   type: 'object',
-  apiName: 'TeamRoster',
+  apiName: 'Isic931Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'rosterId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TeamRoster',
+    rid: 'ri.Isic931Receipt',
   },
-} satisfies TeamRoster & { internalDoNotUseMetadata: { rid: string } } as TeamRoster;
+} satisfies Isic931Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic931Receipt;
